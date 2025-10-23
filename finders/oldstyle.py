@@ -87,7 +87,6 @@ class OldSelectorIssueFinder(IssueFinder):
 
         # look for: Selector(response)
         if node.value.args:
-            param = node.value.args[0]
             if self.is_response(param):
                 return [(node.lineno, node.col_offset, self.message)]
 
