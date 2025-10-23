@@ -3,7 +3,7 @@ import ast
 from finders import IssueFinder
 
 
-class UrlJoinIssueFinder(IssueFinder):
+class UrlJoinIssueFinder():
     msg_code = 'SCP03'
     msg_info = 'urljoin(response.url, "/foo") can be replaced by response.urljoin("/foo")'
 
