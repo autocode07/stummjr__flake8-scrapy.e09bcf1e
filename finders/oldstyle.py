@@ -41,16 +41,6 @@ class OldSelectorIssueFinder(IssueFinder):
             node.func.attr == 'body_as_unicode'
         )
 
-    def is_response_dot_text_or_body(self, node):
-        """ Return whether or not a node represents response.text or
-            response.body
-        """
-        return (
-            isinstance(node, ast.Attribute) and
-            node.value.id == 'response' and
-            node.attr in ('text', 'body')
-        )
-
     def is_response(self, node):
         """ Check if node represents an object named as response
         """
