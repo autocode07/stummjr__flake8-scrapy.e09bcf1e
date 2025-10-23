@@ -31,34 +31,6 @@ class OldSelectorIssueFinder(IssueFinder):
     msg_code = 'SCP04'
     msg_info = 'use response.selector or response.xpath or response.css instead'
 
-    def is_response_dot_body_as_unicode(self, node):
-        """ Returns True if node represents response.body_as_unicode()
-        """
-        return (
-            isinstance(node, ast.Call) and
-            isinstance(node.func, ast.Attribute) and
-            node.func.value.id == 'response' and
-            node.func.attr == 'body_as_unicode'
-        )
-
-    def is_response_dot_text_or_body(self, node):
-        """ Return whether or not a node represents response.text or
-            response.body
-        """
-        return (
-            isinstance(node, ast.Attribute) and
-            node.value.id == 'response' and
-            node.attr in ('text', 'body')
-        )
-
-    def is_response(self, node):
-        """ Check if node represents an object named as response
-        """
-        return (
-            isinstance(node, ast.Name) and
-            node.id == 'response'
-        )
-
     def has_response_for_keyword_parameter(self, node):
         """ Check if response or response.text is passed as a keyword parameter
             as in: Selector(text=response.text) or Selector(response=response)
@@ -72,6 +44,24 @@ class OldSelectorIssueFinder(IssueFinder):
                 node.arg == 'response' and
                 self.is_response(node.value)
             )
+        )
+
+    def is_response(self, node):
+        """ Check if node represents an object named as response
+        """
+        return (
+            isinstance(node, ast.Name) and
+            node.id == 'response'
+        )
+
+    def is_response_dot_body_as_unicode(self, node):
+        """ Returns True if node represents response.body_as_unicode()
+        """
+        return (
+            isinstance(node, ast.Call) and
+            isinstance(node.func, ast.Attribute) and
+            node.func.value.id == 'response' and
+            node.func.attr == 'body_as_unicode'
         )
 
     def issue_applies(self, node):
@@ -95,3 +85,13 @@ class OldSelectorIssueFinder(IssueFinder):
         for kw in node.value.keywords:
             if self.has_response_for_keyword_parameter(kw):
                 return [(node.lineno, node.col_offset, self.message)]
+
+    def is_response_dot_text_or_body(self, node):
+        """ Return whether or not a node represents response.text or
+            response.body
+        """
+        return (
+            isinstance(node, ast.Attribute) and
+            node.value.id == 'response' and
+            node.attr in ('text', 'body')
+        )
