@@ -82,14 +82,6 @@ class OldSelectorIssueFinder(IssueFinder):
         )
 
     def find_issues(self, node):
-        if not self.issue_applies(node):
-            return
-
-        # look for: Selector(response)
-        if node.value.args:
-            param = node.value.args[0]
-            if self.is_response(param):
-                return [(node.lineno, node.col_offset, self.message)]
 
         # look for: Selector(response=response) or Selector(text=response.text)
         for kw in node.value.keywords:
