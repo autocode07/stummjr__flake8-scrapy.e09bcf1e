@@ -27,7 +27,7 @@ class UrlJoinIssueFinder(IssueFinder):
         )
 
 
-class OldSelectorIssueFinder(IssueFinder):
+class OldSelectorIssueFinder():
     msg_code = 'SCP04'
     msg_info = 'use response.selector or response.xpath or response.css instead'
 
